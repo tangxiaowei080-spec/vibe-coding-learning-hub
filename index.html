@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Coding 学习中心 - 开启你的氛围编程之旅</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #030712;
+            color: #f3f4f6;
+            scroll-behavior: smooth;
+        }
+        .vibe-gradient {
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+        }
+        .vibe-text-gradient {
+            background: linear-gradient(135deg, #818cf8 0%, #c084fc 50%, #f472b6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+        }
+        .glow {
+            box-shadow: 0 0 30px rgba(99, 102, 241, 0.3);
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        .bg-grid {
+            background-image: radial-gradient(rgba(99, 102, 241, 0.15) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        [v-cloak] { display: none; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #030712; }
+        ::-webkit-scrollbar-thumb {
+            background: #1f2937;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover { background: #374151; }
+    </style>
+</head>
+<body class="selection:bg-indigo-500/30 bg-grid">
+    <div id="app" v-cloak>
+        <!-- Navigation -->
+        <nav class="fixed top-0 w-full z-50 glass-card border-t-0 border-x-0">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-20">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 vibe-gradient rounded-xl flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                            <i data-lucide="sparkles" class="w-6 h-6 text-white"></i>
+                        </div>
+                        <span class="text-2xl font-bold tracking-tighter">Vibe<span class="vibe-text-gradient italic">Coding</span></span>
+                    </div>
+                    <div class="hidden md:block">
+                        <div class="flex items-center space-x-10">
+                            <a href="#intro" class="text-gray-400 hover:text-white transition-colors font-medium">理念</a>
+                            <a href="#skills" class="text-gray-400 hover:text-white transition-colors font-medium">Skills 指南</a>
+                            <a href="#tools" class="text-gray-400 hover:text-white transition-colors font-medium">工具链</a>
+                            <a href="#start" class="px-6 py-2.5 vibe-gradient rounded-full font-bold hover:scale-105 transition-all shadow-lg shadow-purple-500/20">
+                                开启航程
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="relative pt-48 pb-32 overflow-hidden">
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[1200px] h-[700px] bg-indigo-600/10 blur-[150px] rounded-full -z-10 animate-pulse"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-8 animate-bounce">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                    </span>
+                    <span class="text-xs font-semibold tracking-widest uppercase text-gray-400">GenAI 工坊官方推荐课程</span>
+                </div>
+                <h1 class="text-6xl md:text-8xl font-black mb-8 tracking-tighter leading-tight">
+                    定义你的<br>
+                    <span class="vibe-text-gradient">编程新次元</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-400 max-w-3xl mx-auto mb-12 leading-relaxed font-light">
+                    在这里，代码不再是枯燥的字符，而是灵感的延伸。<br>
+                    掌握 <span class="text-white font-medium">Vibe Coding</span>，用“氛围”驱动创造。
+                </p>
+                <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                    <a href="#start" class="px-10 py-5 vibe-gradient rounded-2xl font-bold text-xl hover:scale-105 transition-transform glow">
+                        从零开始
+                    </a>
+                    <a href="#skills" class="px-10 py-5 glass-card rounded-2xl font-bold text-xl flex items-center gap-2">
+                        探索 Skills <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- What is Vibe Coding -->
+        <section id="intro" class="py-32 bg-gray-900/20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-2 gap-20 items-center">
+                    <div class="relative">
+                        <div class="absolute -top-10 -left-10 w-40 h-40 bg-purple-500/20 blur-3xl rounded-full"></div>
+                        <h2 class="text-4xl font-bold mb-8 leading-tight">Vibe Coding<br><span class="vibe-text-gradient">氛围编程入门</span></h2>
+                        <div class="space-y-8">
+                            <div class="glass-card p-6 rounded-2xl">
+                                <h3 class="text-xl font-bold mb-3 flex items-center gap-2 text-indigo-400">
+                                    <i data-lucide="target"></i> 课程目标
+                                </h3>
+                                <ul class="space-y-2 text-gray-400">
+                                    <li>• 注册并安装主流氛围编程平台（Trae, Cursor, 秒哒）</li>
+                                    <li>• 完成基础配置，打通 AI 逻辑扩展插件 Codex</li>
+                                    <li>• 开启你的首个一句话编程之旅</li>
+                                </ul>
+                            </div>
+                            <div class="glass-card p-6 rounded-2xl border-l-4 border-pink-500">
+                                <h3 class="text-xl font-bold mb-3 flex items-center gap-2 text-pink-400">
+                                    <i data-lucide="activity"></i> 核心练习点
+                                </h3>
+                                <p class="text-gray-400 italic">
+                                    “用秒哒一句话编程，设计一个外语学习类应用。”
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div v-for="feature in features" :key="feature.title" class="glass-card p-8 rounded-3xl text-center animate-float" :style="{ animationDelay: feature.delay }">
+                            <div :class="['w-14 h-14 mx-auto mb-6 rounded-2xl flex items-center justify-center', feature.bg]">
+                                <i :data-lucide="feature.icon" :class="feature.text"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">{{ feature.title }}</h3>
+                            <p class="text-sm text-gray-500 leading-relaxed">{{ feature.desc }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-32 relative">
+            <div class="absolute top-1/2 right-0 w-96 h-96 bg-pink-600/10 blur-[120px] rounded-full -z-10"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-20">
+                    <h2 class="text-5xl font-extrabold mb-6">Skills <span class="vibe-text-gradient">能力扩展包</span></h2>
+                    <p class="text-xl text-gray-400 max-w-2xl mx-auto leading-relaxed">
+                        Skills 是由 Anthropic 推出的行业开放标准。它不是临时的 Prompt，而是<span class="text-white font-medium">长期可复用的技能包</span>。
+                    </p>
+                </div>
+                <div class="grid lg:grid-cols-3 gap-10">
+                    <div v-for="skill in skills" :key="skill.title" class="glass-card p-10 rounded-[2.5rem] relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity">
+                            <i :data-lucide="skill.icon" class="w-32 h-32"></i>
+                        </div>
+                        <div :class="['w-16 h-16 rounded-2xl flex items-center justify-center mb-8 shadow-inner', skill.bgColor, skill.textColor]">
+                            <i :data-lucide="skill.icon" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">{{ skill.title }}</h3>
+                        <p class="text-gray-400 mb-8 leading-relaxed text-lg">{{ skill.desc }}</p>
+                        <div class="space-y-4">
+                            <div v-for="point in skill.points" class="flex items-center gap-3">
+                                <div class="w-1.5 h-1.5 rounded-full vibe-gradient"></div>
+                                <span class="text-gray-300 font-medium">{{ point }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resources Links -->
+                <div class="mt-20 glass-card p-10 rounded-[3rem] border-indigo-500/20">
+                    <h3 class="text-2xl font-bold mb-8 flex items-center gap-3">
+                        <i data-lucide="link" class="text-indigo-400"></i> 深度进阶资源
+                    </h3>
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <a v-for="link in resourceLinks" :href="link.url" target="_blank" class="flex items-center gap-4 p-4 rounded-xl bg-white/5 hover:bg-white/10 transition-all border border-white/5 hover:border-white/20">
+                            <div class="w-10 h-10 bg-indigo-500/10 rounded-lg flex items-center justify-center">
+                                <i data-lucide="book-open" class="w-5 h-5 text-indigo-400"></i>
+                            </div>
+                            <span class="text-sm font-medium text-gray-300 truncate">{{ link.title }}</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tools Section -->
+        <section id="tools" class="py-32 bg-gray-900/40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-5xl font-black mb-16">氛围编程 <span class="vibe-text-gradient italic">全家桶</span></h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div v-for="tool in tools" :key="tool.name" class="glass-card p-8 rounded-[2rem] group cursor-pointer">
+                        <div class="w-20 h-20 mx-auto mb-6 bg-white/5 rounded-3xl flex items-center justify-center group-hover:vibe-gradient transition-all duration-500">
+                            <i :data-lucide="tool.icon" class="w-10 h-10 text-white group-hover:scale-110 transition-transform"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2">{{ tool.name }}</h3>
+                        <p class="text-gray-500 mb-6 text-sm">{{ tool.tagline }}</p>
+                        <a :href="tool.link" target="_blank" class="inline-flex items-center gap-2 text-indigo-400 font-bold hover:text-white transition-colors">
+                            立即获取 <i data-lucide="download" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step by Step -->
+        <section id="start" class="py-32">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-20">
+                    <h2 class="text-5xl font-black mb-6">10 分钟 <span class="vibe-text-gradient">极速上手</span></h2>
+                    <p class="text-gray-400 text-lg">跟随指南，立刻开启你的第一个 Vibe 项目。</p>
+                </div>
+                <div class="space-y-12">
+                    <div v-for="(step, index) in steps" :key="index" class="relative pl-24">
+                        <div class="absolute left-0 top-0 w-16 h-16 vibe-gradient rounded-2xl flex items-center justify-center text-3xl font-black shadow-xl">
+                            {{ index + 1 }}
+                        </div>
+                        <div v-if="index !== steps.length - 1" class="absolute left-8 top-20 bottom-[-40px] w-0.5 bg-gradient-to-b from-indigo-500/50 to-transparent"></div>
+                        <div class="glass-card p-8 rounded-[2rem]">
+                            <h3 class="text-2xl font-bold mb-4">{{ step.title }}</h3>
+                            <p class="text-gray-400 mb-8 text-lg leading-relaxed">{{ step.desc }}</p>
+                            <div v-if="step.buttons" class="flex flex-wrap gap-4">
+                                <a v-for="btn in step.buttons" :href="btn.link" target="_blank" :class="['px-6 py-3 rounded-xl font-bold transition-all flex items-center gap-2', btn.primary ? 'vibe-gradient text-white shadow-lg shadow-indigo-500/20' : 'bg-white/5 border border-white/10 hover:bg-white/10']">
+                                    <i v-if="btn.icon" :data-lucide="btn.icon" class="w-5 h-5"></i>
+                                    {{ btn.label }}
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA -->
+        <section class="py-32">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="vibe-gradient rounded-[4rem] p-16 md:p-24 text-center relative overflow-hidden glow">
+                    <div class="absolute inset-0 bg-black/20 backdrop-blur-sm"></div>
+                    <div class="relative z-10">
+                        <h2 class="text-5xl md:text-7xl font-black mb-8 text-white leading-tight">准备好在代码世界<br>自由翱翔了吗？</h2>
+                        <p class="text-xl md:text-2xl text-white/80 max-w-3xl mx-auto mb-12">加入氛围编程的浪潮，让每一行代码都充满灵感与快乐。</p>
+                        <button @click="scrollToTop" class="px-12 py-6 bg-white text-indigo-600 rounded-2xl font-black text-2xl hover:scale-110 transition-transform shadow-2xl">
+                            立即出发
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="py-20 border-t border-white/5 text-center relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-10 text-gray-500">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 vibe-gradient rounded-lg flex items-center justify-center">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-white"></i>
+                        </div>
+                        <span class="text-xl font-bold text-white tracking-tighter">VibeCoding</span>
+                    </div>
+                    <div class="flex gap-10 font-medium">
+                        <a href="#" class="hover:text-white transition-colors">隐私政策</a>
+                        <a href="#" class="hover:text-white transition-colors">关于工坊</a>
+                        <a href="#" class="hover:text-white transition-colors">加入社区</a>
+                    </div>
+                    <p class="text-sm">© 2026 Vibe Coding Learning Hub. Built with ❤️ for GenAI Creators.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const { createApp, onMounted } = Vue;
+
+        createApp({
+            setup() {
+                const features = [
+                    { title: '零压力', icon: 'coffee', bg: 'bg-orange-500/10', text: 'text-orange-400', desc: '摆脱底层逻辑焦虑，专注于核心业务创意实现。', delay: '0s' },
+                    { title: '极速迭代', icon: 'zap', bg: 'bg-yellow-500/10', text: 'text-yellow-400', desc: '从想法到原型仅需分钟，快速验证你的商业灵感。', delay: '0.5s' },
+                    { title: '无限创意', icon: 'palette', bg: 'bg-blue-500/10', text: 'text-blue-400', desc: 'AI 辅助实现复杂逻辑，让设计感与交互性触手可及。', delay: '1s' },
+                    { title: '快乐编程', icon: 'heart', bg: 'bg-red-500/10', text: 'text-red-400', desc: '告别繁重 Bug 修复，享受纯粹的创造性愉悦体验。', delay: '1.5s' }
+                ];
+
+                const skills = [
+                    {
+                        title: '知识/规则打包',
+                        icon: 'archive',
+                        bgColor: 'bg-indigo-500/20',
+                        textColor: 'text-indigo-400',
+                        desc: '将专业知识、API 文档、代码规范、Prompt 模板打包成长期复用的文件夹。',
+                        points: ['长期记忆载体', '跨项目能力迁移', '减少上下文噪音']
+                    },
+                    {
+                        title: '工作流标准化',
+                        icon: 'layers',
+                        bgColor: 'bg-purple-500/20',
+                        textColor: 'text-purple-400',
+                        desc: '定义标准的开发流程和自动化任务，让 AI 严格按照行业最佳实践执行。',
+                        points: ['自动化测试集成', '代码审查自动化', 'CI/CD 深度绑定']
+                    },
+                    {
+                        title: '多平台开放标准',
+                        icon: 'share-2',
+                        bgColor: 'bg-pink-500/20',
+                        textColor: 'text-pink-400',
+                        desc: '一次编写，多处运行。支持 Claude Code、Cursor、Codex 等全主流 AI 工具。',
+                        points: ['无锁定的生态体验', '社区共享技能包', '持续更新的行业标准']
+                    }
+                ];
+
+                const resourceLinks = [
+                    { title: 'Skills 指南精选 (微信)', url: 'https://mp.weixin.qq.com/s/e3LLF4F2HoO8-OexZAQHMw' },
+                    { title: 'Vibe Coding 深度解析', url: 'https://mp.weixin.qq.com/s/R1sR3-ZMG_v_Ce2sb8pBBg' },
+                    { title: 'AI 编程实战案例', url: 'https://blog.csdn.net/2301_79350784/article/details/159255570' },
+                    { title: 'Claude Code 进阶技巧', url: 'https://mp.weixin.qq.com/s/YWS8PIx_wn33ATW8MJ65dA' },
+                    { title: '氛围编程工具链全览', url: 'https://mp.weixin.qq.com/s/VJkbxcg5ZpSQ3qlOAFAVGQ' },
+                    { title: 'GenAI 工坊官方文档', url: 'https://mp.weixin.qq.com/s/c2HSrhLtj2tS7hluHRbcZQ' }
+                ];
+
+                const tools = [
+                    { name: 'Trae', tagline: '字节跳动自研 AI IDE', icon: 'zap', link: 'https://www.trae.cn/' },
+                    { name: 'Cursor', tagline: '顶尖 AI 代码编辑器', icon: 'mouse-pointer-2', link: 'https://cursor.com/cn/download' },
+                    { name: '秒哒', tagline: '百度一句话编程平台', icon: 'message-square', link: 'https://www.miaoda.cn/' },
+                    { name: 'Codex', tagline: '逻辑扩展与配置工具', icon: 'cpu', link: 'https://www.right.codes/register?aff=b4d84e30' }
+                ];
+
+                const steps = [
+                    {
+                        title: '基础环境搭建',
+                        desc: '安装 Trae 或 Cursor，并注册秒哒账号。这是你开启氛围编程的第一步。',
+                        buttons: [
+                            { label: '注册秒哒', link: 'https://www.miaoda.cn/', primary: true, icon: 'user-plus' },
+                            { label: '下载 Trae', link: 'https://www.trae.cn/', icon: 'download' }
+                        ]
+                    },
+                    {
+                        title: '逻辑扩展配置',
+                        desc: '获取 API Key 并配置 Codex/CC Switch，让 AI 拥有更强的逻辑理解能力。',
+                        buttons: [
+                            { label: '获取 API Key', link: 'https://www.right.codes/register?aff=b4d84e30', primary: true, icon: 'key' },
+                            { label: '离线包下载 (密码: d9pf)', link: 'https://pan.baidu.com/s/1IOAkhmRi45DltYl3dRllPQ?pwd=d9pf', icon: 'box' }
+                        ]
+                    },
+                    {
+                        title: '开启“一句话”练习',
+                        desc: '尝试用一句话描述一个应用，例如：“帮我写一个外语学习应用，包含单词记忆和翻译功能”。',
+                        buttons: [
+                            { label: '查看应用合集', link: 'https://tcnuay287a46.feishu.cn/wiki/Y9M3wGRYbirzgXkxYiRc7DLJn2c', icon: 'layout' }
+                        ]
+                    }
+                ];
+
+                const scrollToTop = () => {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                };
+
+                onMounted(() => {
+                    lucide.createIcons();
+                });
+
+                return { features, skills, resourceLinks, tools, steps, scrollToTop };
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>
